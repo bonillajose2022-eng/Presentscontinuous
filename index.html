@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Fun English: Free Time & Holidays</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ══════════════════════════════════════════════
+       VARIABLES
+    ══════════════════════════════════════════════ */
+    :root{
+      --blue:#2196F3; --blue-d:#1565C0;
+      --green:#4CAF50; --green-d:#2E7D32;
+      --yellow:#FFD600; --yellow-d:#F9A825;
+      --orange:#FF6F00; --orange-d:#E65100;
+      --pink:#E91E63; --purple:#7C3AED; --teal:#009688;
+      --bg:#F0F7FF; --white:#fff; --text:#1A237E;
+      --shadow:0 8px 24px rgba(33,150,243,.18);
+      --r:18px; --rs:10px;
+      --tr:.25s cubic-bezier(.4,0,.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins','Comic Neue',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+    /* BG BLOBS */
+    .bg-blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.2;pointer-events:none;z-index:0;animation:blobF 8s ease-in-out infinite alternate}
+    .b1{width:400px;height:400px;background:var(--blue);top:-80px;left:-100px}
+    .b2{width:320px;height:320px;background:var(--yellow);bottom:0;right:-80px;animation-delay:2s}
+    .b3{width:220px;height:220px;background:var(--green);top:40%;left:60%;animation-delay:4s}
+    @keyframes blobF{from{transform:translateY(0) scale(1)}to{transform:translateY(30px) scale(1.07)}}
+
+    .pw{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 16px}
+
+    /* ══ NAVBAR ══ */
+    nav{position:sticky;top:0;z-index:999;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);box-shadow:0 2px 16px rgba(33,150,243,.12);padding:0 20px}
+    .ni{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;gap:8px}
+    .logo{font-size:1.25rem;font-weight:900;color:var(--blue);display:flex;align-items:center;gap:6px;white-space:nowrap}
+    .logo span{color:var(--orange)}
+    .nav-score{display:flex;align-items:center;gap:6px;background:var(--yellow);border-radius:30px;padding:4px 14px;font-weight:700;font-size:.9rem;color:var(--orange-d);white-space:nowrap}
+    .hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+    .hb span{width:26px;height:3px;background:var(--blue);border-radius:3px;transition:var(--tr)}
+    .hb.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+    .hb.open span:nth-child(2){opacity:0}
+    .hb.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+    .nl{display:flex;align-items:center;gap:2px;list-style:none;flex-wrap:wrap}
+    .nl a{text-decoration:none;color:var(--text);font-weight:600;font-size:.82rem;padding:5px 10px;border-radius:20px;transition:var(--tr);white-space:nowrap}
+    .nl a:hover{background:var(--blue);color:#fff}
+    .prog-wrap{height:6px;background:#e3f0ff}
+    .prog-fill{height:6px;background:linear-gradient(90deg,var(--blue),var(--green));width:0%;transition:width .6s ease;border-radius:3px}
+
+    @media(max-width:820px){
+      .hb{display:flex}
+      .nl{display:none;flex-direction:column;align-items:flex-start;position:absolute;top:62px;left:0;right:0;background:#fff;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.12);gap:2px}
+      .nl.open{display:flex}
+      .nl a{width:100%;padding:9px 14px;border-radius:10px}
+    }
+
+    /* ══ SECTIONS ══ */
+    section{display:none;padding:36px 0 56px;animation:fiu .4s ease}
+    section.active{display:block}
+    @keyframes fiu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .st{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:900;margin-bottom:8px}
+    .ss{font-size:1rem;color:#546E7A;margin-bottom:28px}
+
+    /* ══ DIFFICULTY TABS ══ */
+    .diff-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+    .diff-tab{padding:8px 22px;border-radius:30px;font-weight:700;font-size:.88rem;cursor:pointer;border:3px solid transparent;transition:all var(--tr)}
+    .diff-tab.beg{border-color:#4CAF50;color:var(--green-d);background:#E8F5E9}
+    .diff-tab.beg.active,.diff-tab.beg:hover{background:var(--green);color:#fff}
+    .diff-tab.int{border-color:var(--blue);color:var(--blue-d);background:#E3F2FD}
+    .diff-tab.int.active,.diff-tab.int:hover{background:var(--blue);color:#fff}
+    .diff-tab.adv{border-color:var(--orange);color:var(--orange-d);background:#FFF3E0}
+    .diff-tab.adv.active,.diff-tab.adv:hover{background:var(--orange);color:#fff}
+    .diff-panel{display:none}
+    .diff-panel.active{display:block;animation:fiu .35s ease}
+
+    /* ══ HOME ══ */
+    .hero{text-align:center;padding:36px 16px}
+    .hero-em{font-size:4.8rem;display:block;animation:bounce 1.8s ease-in-out infinite}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+    .ht{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;color:var(--blue);margin:14px 0 8px;line-height:1.1}
+    .ht span{color:var(--orange)}
+    .hd{font-size:1.05rem;color:#455A64;max-width:580px;margin:0 auto 28px}
+    .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:20px}
+    .gc{background:var(--white);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow);border-top:6px solid;transition:transform var(--tr),box-shadow var(--tr)}
+    .gc:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(33,150,243,.22)}
+    .gc:nth-child(1){border-color:var(--blue)}.gc:nth-child(2){border-color:var(--orange)}
+    .gc-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700;margin-bottom:10px}
+    .gc:nth-child(1) .gc-badge{background:#E3F2FD;color:var(--blue)}
+    .gc:nth-child(2) .gc-badge{background:#FFF3E0;color:var(--orange)}
+    .gc h3{font-size:1.2rem;font-weight:800;margin-bottom:7px}
+    .gc p{color:#546E7A;font-size:.92rem;margin-bottom:8px}
+    .ex{background:var(--bg);border-radius:var(--rs);padding:9px 12px;font-size:.92rem;font-weight:600;border-left:4px solid;margin-bottom:7px}
+    .gc:nth-child(1) .ex{border-color:var(--blue)}.gc:nth-child(2) .ex{border-color:var(--orange)}
+    .start-btn{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;border-radius:50px;padding:15px 42px;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(33,150,243,.4);transition:transform var(--tr),box-shadow var(--tr)}
+    .start-btn:hover{transform:scale(1.06);box-shadow:0 10px 30px rgba(33,150,243,.5)}
+    .reset-btn{background:#FFEBEE;color:#C62828;border:3px solid #EF9A9A;border-radius:30px;padding:9px 22px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all var(--tr);display:inline-flex;align-items:center;gap:5px;margin-left:10px}
+    .reset-btn:hover{background:#FFCDD2}
+
+    /* ══ VOCAB ══ */
+    .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:12px}
+    .vc{background:var(--white);border-radius:var(--r);padding:18px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform var(--tr),box-shadow var(--tr);border-bottom:4px solid transparent}
+    .vc:hover{transform:translateY(-7px) scale(1.04);box-shadow:0 16px 36px rgba(0,0,0,.13)}
+    .vc-em{font-size:2.6rem;display:block;margin-bottom:8px}
+    .vc-w{font-size:.95rem;font-weight:700;margin-bottom:10px}
+    .vc-sent{font-size:.78rem;color:#607D8B;margin-bottom:10px;font-style:italic}
+    .listen-btn{background:var(--blue);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:.78rem;font-weight:600;cursor:pointer;transition:background var(--tr)}
+    .listen-btn:hover{background:var(--blue-d)}
+    .vc:nth-child(8n+1){border-color:var(--blue)}
+    .vc:nth-child(8n+2){border-color:var(--green)}
+    .vc:nth-child(8n+3){border-color:var(--yellow)}
+    .vc:nth-child(8n+4){border-color:var(--orange)}
+    .vc:nth-child(8n+5){border-color:var(--pink)}
+    .vc:nth-child(8n+6){border-color:var(--purple)}
+    .vc:nth-child(8n+7){border-color:var(--teal)}
+    .vc:nth-child(8n+0){border-color:var(--orange-d)}
+
+    /* ══ GAME AREA ══ */
+    .ga{background:var(--white);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow);margin-top:14px}
+    .score-b{display:inline-flex;align-items:center;gap:5px;background:var(--yellow);color:var(--orange-d);padding:5px 14px;border-radius:20px;font-weight:700;font-size:.9rem;margin-bottom:18px}
+    .fb{display:inline-block;padding:7px 18px;border-radius:20px;font-weight:700;font-size:.95rem;margin:10px 0}
+    .fb-ok{background:#E8F5E9;color:var(--green-d);border:2px solid var(--green)}
+    .fb-no{background:#FFEBEE;color:#C62828;border:2px solid #EF9A9A}
+
+    /* ══ MATCHING ══ */
+    .match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .mc-col h4{font-weight:700;font-size:.95rem;margin-bottom:6px;color:var(--blue)}
+    .mi{background:var(--bg);border:3px solid #ddd;border-radius:var(--rs);padding:11px 14px;cursor:pointer;font-weight:600;font-size:.9rem;transition:all var(--tr);user-select:none;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+    .mi:hover{border-color:var(--blue);background:#E3F2FD}
+    .mi.sel{border-color:var(--orange);background:#FFF3E0;transform:scale(1.04)}
+    .mi.mat{border-color:var(--green);background:#E8F5E9;opacity:.65;pointer-events:none}
+    .mi.err{border-color:var(--pink);background:#FCE4EC;animation:shk .4s}
+    @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+    @media(max-width:600px){.match-wrap{grid-template-columns:1fr}}
+
+    /* ══ QUIZ ══ */
+    .qq{background:var(--bg);border-radius:var(--rs);padding:18px;margin-bottom:20px;border-left:5px solid var(--blue)}
+    .qq .diff-label{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:10px;margin-bottom:8px;display:inline-block}
+    .qq p{font-size:1rem;font-weight:700;margin-bottom:14px}
+    .qopts{display:flex;flex-wrap:wrap;gap:8px}
+    .qo{background:var(--white);border:3px solid #ddd;border-radius:var(--rs);padding:9px 18px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all var(--tr)}
+    .qo:hover{border-color:var(--blue);color:var(--blue)}
+    .qo.cor{border-color:var(--green);background:#E8F5E9;color:var(--green-d)}
+    .qo.wrg{border-color:var(--pink);background:#FCE4EC;color:#C62828}
+    .qo:disabled{cursor:default}
+
+    /* ══ FILL IN THE BLANK ══ */
+    .fib-q{background:var(--bg);border-radius:var(--rs);padding:18px;margin-bottom:18px;border-left:5px solid var(--purple)}
+    .fib-q p{font-size:1rem;font-weight:700;margin-bottom:12px}
+    .fib-input{border:3px solid #ddd;border-radius:var(--rs);padding:8px 14px;font-size:.95rem;font-weight:600;width:200px;font-family:inherit;outline:none;transition:border var(--tr)}
+    .fib-input:focus{border-color:var(--blue)}
+    .fib-input.cor{border-color:var(--green);background:#E8F5E9;color:var(--green-d)}
+    .fib-input.wrg{border-color:var(--pink);background:#FCE4EC;color:#C62828}
+
+    /* ══ TRUE/FALSE ══ */
+    .tf-q{background:var(--bg);border-radius:var(--rs);padding:18px;margin-bottom:18px;border-left:5px solid var(--teal)}
+    .tf-q p{font-size:1rem;font-weight:700;margin-bottom:12px}
+    .tf-btns{display:flex;gap:10px}
+    .tf-btn{padding:9px 28px;border-radius:30px;font-size:.9rem;font-weight:700;cursor:pointer;border:3px solid;transition:all var(--tr)}
+    .tf-t{border-color:var(--green);color:var(--green-d);background:#E8F5E9}
+    .tf-t:hover,.tf-t.sel{background:var(--green);color:#fff}
+    .tf-f{border-color:var(--pink);color:#C62828;background:#FFEBEE}
+    .tf-f:hover,.tf-f.sel{background:var(--pink);color:#fff}
+    .tf-btn:disabled{cursor:default;opacity:.6}
+
+    /* ══ UNSCRAMBLE ══ */
+    .sc-words{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+    .wc{background:var(--blue);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all var(--tr);box-shadow:0 2px 8px rgba(33,150,243,.3)}
+    .wc:hover{background:var(--blue-d);transform:translateY(-3px)}
+    .wc.used{opacity:.3;cursor:default;pointer-events:none}
+    .ans-area{min-height:50px;border:3px dashed #90CAF9;border-radius:var(--rs);padding:9px 12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:#E3F2FD;margin-bottom:14px}
+    .ac{background:var(--orange);color:#fff;border-radius:20px;padding:5px 13px;font-size:.88rem;font-weight:700;cursor:pointer;transition:all var(--tr)}
+    .ac:hover{background:var(--orange-d)}
+    .a-hint{color:#90A4AE;font-size:.88rem}
+
+    /* ══ WORD SORT ══ */
+    .ws-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+    .ws-pool{background:#E3F2FD;border-radius:var(--rs);padding:14px;min-height:80px}
+    .ws-pool h4{font-weight:700;font-size:.9rem;margin-bottom:10px;color:var(--blue)}
+    .ws-box{background:#E8F5E9;border-radius:var(--rs);padding:14px;min-height:80px;border:3px dashed var(--green)}
+    .ws-box h4{font-weight:700;font-size:.9rem;margin-bottom:10px;color:var(--green-d)}
+    .ws-box2{background:#FFF3E0;border:3px dashed var(--orange)}
+    .ws-box2 h4{color:var(--orange-d)}
+    .ws-word{display:inline-block;background:var(--white);border:2px solid var(--blue);border-radius:20px;padding:5px 14px;font-size:.85rem;font-weight:700;cursor:pointer;margin:3px;transition:all var(--tr)}
+    .ws-word:hover{background:var(--blue);color:#fff;transform:scale(1.06)}
+    .ws-word.placed{opacity:.4;pointer-events:none}
+    .ws-placed{display:inline-block;background:var(--green);color:#fff;border-radius:20px;padding:5px 14px;font-size:.85rem;font-weight:700;margin:3px;cursor:pointer}
+    .ws-placed2{background:var(--orange)}
+    @media(max-width:600px){.ws-container{grid-template-columns:1fr}}
+
+    /* ══ READING ══ */
+    .rt{background:linear-gradient(135deg,#E3F2FD,#F3E5F5);border-radius:var(--r);padding:22px;font-size:1rem;line-height:1.8;margin-bottom:22px;border-left:6px solid var(--blue)}
+    .rt strong{color:var(--blue)}
+    .cq{background:var(--white);border-radius:var(--rs);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+    .cq p{font-weight:700;margin-bottom:10px}
+    .cq-opts label{display:flex;align-items:center;gap:7px;cursor:pointer;padding:5px 0;font-size:.9rem;transition:color var(--tr)}
+    .cq-opts label:hover{color:var(--blue)}
+    .cq-opts input{accent-color:var(--blue);width:15px;height:15px}
+
+    /* ══ LISTENING ══ */
+    .ls-card{background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:var(--r);padding:30px;text-align:center;color:#fff;margin-bottom:26px}
+    .ls-card h3{font-size:1.4rem;margin-bottom:8px}
+    .ls-card p{font-size:.95rem;opacity:.92;line-height:1.7;max-width:500px;margin:0 auto 18px}
+    .lb{background:var(--white);color:var(--blue);border:none;border-radius:50px;padding:12px 32px;font-size:1rem;font-weight:700;cursor:pointer;transition:all var(--tr);box-shadow:0 4px 16px rgba(0,0,0,.2);margin:4px}
+    .lb:hover{transform:scale(1.07)}
+
+    /* ══ VIDEOS ══ */
+    .vgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:14px}
+    .vcrd{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--tr)}
+    .vcrd:hover{transform:translateY(-5px)}
+    .vcrd iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+    .vlbl{padding:11px 14px;font-weight:700;font-size:.9rem;color:var(--blue)}
+
+    /* ══ EXTRA ══ */
+    .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:14px}
+    .pc{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);text-align:center;transition:transform var(--tr);border-top:5px solid}
+    .pc:hover{transform:translateY(-5px)}
+    .pc:nth-child(3n+1){border-color:var(--blue)}.pc:nth-child(3n+2){border-color:var(--green)}.pc:nth-child(3n+0){border-color:var(--orange)}
+    .pc-em{font-size:2.3rem;display:block;margin-bottom:8px}
+    .pc h4{font-size:1rem;font-weight:800;margin-bottom:5px}
+    .pc p{font-size:.83rem;color:#607D8B;margin-bottom:14px}
+    .bp{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;border-radius:20px;padding:7px 20px;font-weight:700;font-size:.85rem;transition:background var(--tr)}
+    .bp:hover{background:var(--blue-d)}
+
+    /* ══ BUTTONS ══ */
+    .btn-g{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;border:none;border-radius:30px;padding:11px 28px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all var(--tr);box-shadow:0 4px 12px rgba(76,175,80,.35)}
+    .btn-g:hover{transform:scale(1.06);box-shadow:0 8px 20px rgba(76,175,80,.45)}
+    .btn-b{background:var(--bg);color:var(--text);border:3px solid var(--blue);border-radius:30px;padding:9px 22px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all var(--tr);margin-left:8px}
+    .btn-b:hover{background:var(--blue);color:#fff}
+    .btn-o{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;border:none;border-radius:30px;padding:11px 28px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all var(--tr);box-shadow:0 4px 12px rgba(255,111,0,.35)}
+    .btn-o:hover{transform:scale(1.06)}
+
+    /* ══ TOAST ══ */
+    .toast{position:fixed;bottom:28px;right:22px;background:linear-gradient(135deg,var(--yellow),var(--orange));color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;align-items:center;gap:8px;z-index:9999;font-size:.95rem;animation:sli .4s ease}
+    .toast.show{display:flex}
+    @keyframes sli{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+    /* ══ SECTION NAV CARDS (home) ══ */
+    .snav{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:28px}
+    .snc{background:var(--white);border-radius:var(--r);padding:18px 10px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform var(--tr),box-shadow var(--tr);border-bottom:4px solid var(--blue)}
+    .snc:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(33,150,243,.2)}
+    .snc-em{font-size:2rem;display:block;margin-bottom:6px}
+    .snc-l{font-size:.82rem;font-weight:700;color:var(--text)}
+
+    /* ══ DRAG & DROP STORY ══ */
+    .story-gaps{font-size:1.02rem;line-height:2.2;background:linear-gradient(135deg,#E3F2FD,#E8F5E9);border-radius:var(--r);padding:22px;margin-bottom:18px}
+    .gap{display:inline-block;min-width:100px;border-bottom:3px solid var(--blue);padding:2px 8px;text-align:center;font-weight:700;color:var(--blue);cursor:pointer;background:rgba(33,150,243,.08);border-radius:4px;transition:all var(--tr)}
+    .gap.filled{color:var(--green-d);border-color:var(--green);background:rgba(76,175,80,.1)}
+    .gap.correct{color:var(--green-d);border-color:var(--green);background:#E8F5E9}
+    .gap.incorrect{color:#C62828;border-color:var(--pink);background:#FFEBEE}
+    .word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .wb-word{background:var(--purple);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:.88rem;font-weight:700;cursor:pointer;transition:all var(--tr)}
+    .wb-word:hover{background:#6D28D9;transform:translateY(-2px)}
+    .wb-word.used{opacity:.35;pointer-events:none}
+
+    /* ══ CATEGORY SORT (Advanced vocab) ══ */
+    .cat-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+    .cat-box{background:var(--white);border-radius:var(--rs);padding:14px;box-shadow:var(--shadow);border-top:4px solid}
+    .cat-box h4{font-size:.9rem;font-weight:800;margin-bottom:10px}
+    .cat-box:nth-child(1){border-color:var(--blue)}.cat-box:nth-child(2){border-color:var(--orange)}.cat-box:nth-child(3){border-color:var(--purple)}
+    .cat-drop{min-height:60px;border:2px dashed #ccc;border-radius:var(--rs);padding:8px;display:flex;flex-wrap:wrap;gap:6px}
+    .cat-item{background:var(--bg);border:2px solid var(--blue);border-radius:20px;padding:5px 13px;font-size:.82rem;font-weight:700;cursor:pointer;margin:2px;transition:all var(--tr)}
+    .cat-item:hover{background:var(--blue);color:#fff}
+    .cat-pool{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+
+    /* ══ TIMER ══ */
+    .timer-bar{height:8px;background:#e0e0e0;border-radius:4px;margin-bottom:16px;overflow:hidden}
+    .timer-fill{height:8px;border-radius:4px;transition:width 1s linear;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--pink))}
+  </style>
+</head>
+<body>
+
+<div class="bg-blob b1"></div>
+<div class="bg-blob b2"></div>
+<div class="bg-blob b3"></div>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav>
+  <div class="ni">
+    <div class="logo">🌟 <span>Fun</span>English</div>
+    <div class="nav-score" id="navScore">⭐ 0 pts</div>
+    <button class="hb" id="hb" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nl" id="nl">
+      <li><a href="#" onclick="go('home')">🏠 Home</a></li>
+      <li><a href="#" onclick="go('vocabulary')">📖 Vocab</a></li>
+      <li><a href="#" onclick="go('matching')">🎯 Matching</a></li>
+      <li><a href="#" onclick="go('quiz')">❓ Quiz</a></li>
+      <li><a href="#" onclick="go('fillblank')">✏️ Fill-in</a></li>
+      <li><a href="#" onclick="go('truefalse')">✅ True/False</a></li>
+      <li><a href="#" onclick="go('unscramble')">🔀 Unscramble</a></li>
+      <li><a href="#" onclick="go('wordsort')">🗂️ Word Sort</a></li>
+      <li><a href="#" onclick="go('storyGaps')">📝 Story Gaps</a></li>
+      <li><a href="#" onclick="go('reading')">📖 Reading</a></li>
+      <li><a href="#" onclick="go('listening')">🎧 Listen</a></li>
+      <li><a href="#" onclick="go('videos')">▶️ Videos</a></li>
+      <li><a href="#" onclick="go('practice')">🔗 Extra</a></li>
+    </ul>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+</nav>
+
+<div class="pw">
+
+<!-- ══════════════════ 1. HOME ══════════════════ -->
+<section id="home" class="active">
+  <div class="hero">
+    <span class="hero-em">🌴</span>
+    <h1 class="ht">Fun English:<br><span>Free Time &amp; Holidays</span></h1>
+    <p class="hd">Learn new words and grammar in a super fun way! 🎉 Choose your level and start playing!</p>
+  </div>
+
+  <!-- Grammar cards -->
+  <div class="gcards">
+    <div class="gc">
+      <span class="gc-badge">📚 Present Simple</span>
+      <h3>Routines &amp; habits</h3>
+      <p>Things you do <strong>regularly</strong>.</p>
+      <div class="ex">⚽ "I <strong>play</strong> soccer on weekends."</div>
+      <div class="ex">🏊 "She <strong>swims</strong> every morning."</div>
+      <div class="ex">📚 "They <strong>read</strong> books at night."</div>
+    </div>
+    <div class="gc">
+      <span class="gc-badge">🔄 Present Continuous</span>
+      <h3>Happening right now!</h3>
+      <p>Things happening <strong>at this moment</strong>.</p>
+      <div class="ex">⚽ "I <strong>am playing</strong> soccer now."</div>
+      <div class="ex">📺 "They <strong>are watching</strong> TV."</div>
+      <div class="ex">🏖️ "She <strong>is going</strong> to the beach."</div>
+    </div>
+  </div>
+
+  <!-- Section navigation -->
+  <div class="snav">
+    <div class="snc" onclick="go('vocabulary')"><span class="snc-em">📖</span><span class="snc-l">Vocabulary</span></div>
+    <div class="snc" onclick="go('matching')"><span class="snc-em">🎯</span><span class="snc-l">Matching</span></div>
+    <div class="snc" onclick="go('quiz')"><span class="snc-em">❓</span><span class="snc-l">Quiz</span></div>
+    <div class="snc" onclick="go('fillblank')"><span class="snc-em">✏️</span><span class="snc-l">Fill-in</span></div>
+    <div class="snc" onclick="go('truefalse')"><span class="snc-em">✅</span><span class="snc-l">True/False</span></div>
+    <div class="snc" onclick="go('unscramble')"><span class="snc-em">🔀</span><span class="snc-l">Unscramble</span></div>
+    <div class="snc" onclick="go('wordsort')"><span class="snc-em">🗂️</span><span class="snc-l">Word Sort</span></div>
+    <div class="snc" onclick="go('storyGaps')"><span class="snc-em">📝</span><span class="snc-l">Story Gaps</span></div>
+    <div class="snc" onclick="go('reading')"><span class="snc-em">📖</span><span class="snc-l">Reading</span></div>
+    <div class="snc" onclick="go('listening')"><span class="snc-em">🎧</span><span class="snc-l">Listening</span></div>
+    <div class="snc" onclick="go('videos')"><span class="snc-em">▶️</span><span class="snc-l">Videos</span></div>
+    <div class="snc" onclick="go('practice')"><span class="snc-em">🔗</span><span class="snc-l">Extra</span></div>
+  </div>
+
+  <div style="text-align:center;margin-top:36px">
+    <button class="start-btn" onclick="go('vocabulary')">🚀 Start Learning!</button>
+    <button class="reset-btn" onclick="resetGame()">🔄 Reset Game</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 2. VOCABULARY ══════════════════ -->
+<section id="vocabulary">
+  <h2 class="st">📖 Vocabulary</h2>
+  <p class="ss">Tap <strong>🔊 Listen</strong> to hear each word. Tap the card for an example sentence!</p>
+
+  <!-- Difficulty tabs -->
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('vocab','beg',this)">🟢 Beginner</button>
+    <button class="diff-tab int" onclick="switchDiff('vocab','int',this)">🔵 Intermediate</button>
+    <button class="diff-tab adv" onclick="switchDiff('vocab','adv',this)">🔴 Advanced</button>
+  </div>
+
+  <div id="vocab-beg" class="diff-panel active">
+    <div class="vgrid" id="vgridBeg"></div>
+  </div>
+  <div id="vocab-int" class="diff-panel">
+    <div class="vgrid" id="vgridInt"></div>
+  </div>
+  <div id="vocab-adv" class="diff-panel">
+    <div class="vgrid" id="vgridAdv"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ 3. MATCHING ══════════════════ -->
+<section id="matching">
+  <h2 class="st">🎯 Matching Game</h2>
+  <p class="ss">Tap a word, then tap its matching emoji. Choose your level!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('match','beg',this);initMatch('beg')">🟢 Beginner (4 pairs)</button>
+    <button class="diff-tab int" onclick="switchDiff('match','int',this);initMatch('int')">🔵 Intermediate (6 pairs)</button>
+    <button class="diff-tab adv" onclick="switchDiff('match','adv',this);initMatch('adv')">🔴 Advanced (8 pairs)</button>
+  </div>
+  <div class="ga">
+    <div class="score-b">⭐ Score: <span id="matchScore">0</span></div>
+    <div id="matchFb"></div>
+    <div id="matchPanel"></div>
+    <br>
+    <button class="btn-g" onclick="initMatch(currentMatchDiff)">🔄 New Game</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 4. QUIZ ══════════════════ -->
+<section id="quiz">
+  <h2 class="st">❓ Multiple Choice Quiz</h2>
+  <p class="ss">Choose the correct answer. Pick your difficulty!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('quiz','beg',this);initQuiz('beg')">🟢 Beginner</button>
+    <button class="diff-tab int" onclick="switchDiff('quiz','int',this);initQuiz('int')">🔵 Intermediate</button>
+    <button class="diff-tab adv" onclick="switchDiff('quiz','adv',this);initQuiz('adv')">🔴 Advanced</button>
+  </div>
+  <div class="ga">
+    <div class="score-b">⭐ <span id="qScore">0</span> / <span id="qTotal">0</span></div>
+    <div id="quizCont"></div>
+    <div id="quizFb"></div>
+    <button class="btn-g" onclick="initQuiz(currentQuizDiff)" style="margin-top:14px">🔄 Restart</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 5. FILL IN THE BLANK ══════════════════ -->
+<section id="fillblank">
+  <h2 class="st">✏️ Fill in the Blank</h2>
+  <p class="ss">Type the correct verb form in each blank!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('fib','beg',this);initFib('beg')">🟢 Beginner</button>
+    <button class="diff-tab int" onclick="switchDiff('fib','int',this);initFib('int')">🔵 Intermediate</button>
+    <button class="diff-tab adv" onclick="switchDiff('fib','adv',this);initFib('adv')">🔴 Advanced</button>
+  </div>
+  <div class="ga">
+    <div class="score-b">⭐ Score: <span id="fibScore">0</span></div>
+    <div id="fibCont"></div>
+    <div id="fibFb"></div>
+    <button class="btn-g" onclick="checkFib()" style="margin-top:14px">✅ Check Answers</button>
+    <button class="btn-b" onclick="initFib(currentFibDiff)">🔄 New Set</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 6. TRUE / FALSE ══════════════════ -->
+<section id="truefalse">
+  <h2 class="st">✅ True or False?</h2>
+  <p class="ss">Read each sentence. Is it TRUE ✅ or FALSE ❌?</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('tf','beg',this);initTF('beg')">🟢 Beginner</button>
+    <button class="diff-tab int" onclick="switchDiff('tf','int',this);initTF('int')">🔵 Intermediate</button>
+    <button class="diff-tab adv" onclick="switchDiff('tf','adv',this);initTF('adv')">🔴 Advanced</button>
+  </div>
+  <div class="ga">
+    <div class="score-b">⭐ Score: <span id="tfScore">0</span></div>
+    <div id="tfCont"></div>
+    <div id="tfFb"></div>
+    <button class="btn-g" onclick="initTF(currentTFDiff)" style="margin-top:14px">🔄 Restart</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 7. UNSCRAMBLE ══════════════════ -->
+<section id="unscramble">
+  <h2 class="st">🔀 Unscramble the Sentence!</h2>
+  <p class="ss">Put the words in the right order. Tap to add, tap again to remove!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('sc','beg',this);initSc('beg',0)">🟢 Beginner</button>
+    <button class="diff-tab int" onclick="switchDiff('sc','int',this);initSc('int',0)">🔵 Intermediate</button>
+    <button class="diff-tab adv" onclick="switchDiff('sc','adv',this);initSc('adv',0)">🔴 Advanced</button>
+  </div>
+  <div class="ga">
+    <div class="score-b">⭐ Score: <span id="scScore">0</span></div>
+    <div id="scPrompt" style="font-weight:700;margin-bottom:8px;font-size:1.05rem"></div>
+    <div class="sc-words" id="scWords"></div>
+    <p style="font-size:.8rem;color:#90A4AE;margin-bottom:5px">👆 Tap words above · Tap words below to remove</p>
+    <div class="ans-area" id="scAns"><span class="a-hint">Your answer here…</span></div>
+    <div id="scFb"></div>
+    <button class="btn-g" onclick="checkSc()">✅ Check</button>
+    <button class="btn-b" onclick="nextSc()">⏭️ Next</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 8. WORD SORT ══════════════════ -->
+<section id="wordsort">
+  <h2 class="st">🗂️ Word Sort</h2>
+  <p class="ss">Sort the sentences into <strong>Present Simple</strong> or <strong>Present Continuous</strong>!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('ws','beg',this);initWS('beg')">🟢 Beginner (6 sentences)</button>
+    <button class="diff-tab int" onclick="switchDiff('ws','int',this);initWS('int')">🔵 Intermediate (8 sentences)</button>
+    <button class="diff-tab adv" onclick="switchDiff('ws','adv',this);initWS('adv')">🔴 Advanced (10 sentences)</button>
+  </div>
+  <div class="ga">
+    <div class="score-b">⭐ Score: <span id="wsScore">0</span></div>
+    <h4 style="margin-bottom:10px;font-size:.95rem">📝 Tap a sentence, then tap a box to place it:</h4>
+    <div class="cat-pool" id="wsPool"></div>
+    <div class="ws-container">
+      <div>
+        <div class="ws-box" id="wsBoxPS">
+          <h4>📚 Present Simple</h4>
+          <div id="wsDropPS" style="display:flex;flex-wrap:wrap;gap:6px;min-height:50px"></div>
+        </div>
+      </div>
+      <div>
+        <div class="ws-box ws-box2" id="wsBoxPC">
+          <h4>🔄 Present Continuous</h4>
+          <div id="wsDropPC" style="display:flex;flex-wrap:wrap;gap:6px;min-height:50px"></div>
+        </div>
+      </div>
+    </div>
+    <div id="wsFb" style="margin-top:10px"></div>
+    <button class="btn-g" onclick="checkWS()">✅ Check</button>
+    <button class="btn-b" onclick="initWS(currentWSDiff)">🔄 Reset</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 9. STORY GAPS ══════════════════ -->
+<section id="storyGaps">
+  <h2 class="st">📝 Complete the Story</h2>
+  <p class="ss">Choose words from the bank to fill the gaps in the story!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('sg','beg',this);initSG('beg')">🟢 Beginner</button>
+    <button class="diff-tab int" onclick="switchDiff('sg','int',this);initSG('int')">🔵 Intermediate</button>
+    <button class="diff-tab adv" onclick="switchDiff('sg','adv',this);initSG('adv')">🔴 Advanced</button>
+  </div>
+  <div class="ga">
+    <div class="score-b">⭐ Score: <span id="sgScore">0</span></div>
+    <h4 style="margin-bottom:10px;font-size:.9rem">🎒 Word Bank (tap a word, then tap a gap):</h4>
+    <div class="word-bank" id="sgBank"></div>
+    <div class="story-gaps" id="sgStory"></div>
+    <div id="sgFb"></div>
+    <button class="btn-g" onclick="checkSG()">✅ Check</button>
+    <button class="btn-b" onclick="initSG(currentSGDiff)">🔄 Reset</button>
+  </div>
+</section>
+
+<!-- ══════════════════ 10. READING ══════════════════ -->
+<section id="reading">
+  <h2 class="st">📖 Reading: My Holiday</h2>
+  <p class="ss">Read carefully and answer the questions. Choose your level!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('rd','beg',this);buildReading('beg')">🟢 Beginner (3 Qs)</button>
+    <button class="diff-tab int" onclick="switchDiff('rd','int',this);buildReading('int')">🔵 Intermediate (5 Qs)</button>
+    <button class="diff-tab adv" onclick="switchDiff('rd','adv',this);buildReading('adv')">🔴 Advanced (7 Qs)</button>
+  </div>
+  <div id="rd-beg" class="diff-panel active">
+    <div class="rt">
+      <strong>My Holiday 🌊</strong><br><br>
+      Tom is on holiday at the <strong>beach</strong> 🏖️. Every morning he <strong>swims</strong> in the sea.
+      He also <strong>rides his bike</strong> along the shore every afternoon.<br><br>
+      Today, Tom is <strong>building a sandcastle</strong> 🏰 with his sister, Lisa.
+      Lisa is <strong>reading a book</strong> 📚 in the shade.
+    </div>
+    <div id="rdQsBeg"></div>
+    <br><button class="btn-g" onclick="checkReading('beg')">✅ Check</button>
+    <div id="rdFbBeg" style="margin-top:12px"></div>
+  </div>
+  <div id="rd-int" class="diff-panel">
+    <div class="rt">
+      <strong>A Summer Camp 🏕️</strong><br><br>
+      Every summer, Sarah and her friends <strong>go to a camp</strong> in the mountains ⛺.
+      They usually <strong>swim</strong> in the lake, <strong>ride bikes</strong> on the trails, and <strong>watch the stars</strong> at night.<br><br>
+      This week, Sarah is <strong>learning to kayak</strong> 🚣. Her friend Jake is <strong>taking photos</strong> 📷 of the animals.
+      The camp teacher <strong>teaches</strong> them about nature every day.
+      They <strong>don't use</strong> their phones at camp — they say it feels amazing!
+    </div>
+    <div id="rdQsInt"></div>
+    <br><button class="btn-g" onclick="checkReading('int')">✅ Check</button>
+    <div id="rdFbInt" style="margin-top:12px"></div>
+  </div>
+  <div id="rd-adv" class="diff-panel">
+    <div class="rt">
+      <strong>The World Traveller ✈️</strong><br><br>
+      Mr. Rivera is a travel writer. He <strong>visits</strong> a new country every month and <strong>writes</strong> about local food and culture for a magazine.<br><br>
+      Right now, Mr. Rivera is <strong>staying</strong> in Japan 🇯🇵. He is <strong>exploring</strong> temples in Kyoto this week and <strong>trying</strong> new dishes every day.
+      He <strong>doesn't speak</strong> Japanese, but he <strong>uses</strong> a translation app.<br><br>
+      His blog <strong>is getting</strong> more popular every day. Thousands of people are <strong>following</strong> his adventures online.
+      Mr. Rivera always <strong>says</strong>: "Travelling <strong>teaches</strong> you more than any book!"
+    </div>
+    <div id="rdQsAdv"></div>
+    <br><button class="btn-g" onclick="checkReading('adv')">✅ Check</button>
+    <div id="rdFbAdv" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ 11. LISTENING ══════════════════ -->
+<section id="listening">
+  <h2 class="st">🎧 Listening Activity</h2>
+  <p class="ss">Press Listen to hear the story, then answer the questions!</p>
+  <div class="diff-tabs">
+    <button class="diff-tab beg active" onclick="switchDiff('ls','beg',this)">🟢 Beginner</button>
+    <button class="diff-tab int" onclick="switchDiff('ls','int',this)">🔵 Intermediate</button>
+    <button class="diff-tab adv" onclick="switchDiff('ls','adv',this)">🔴 Advanced</button>
+  </div>
+  <div id="ls-beg" class="diff-panel active">
+    <div class="ls-card">
+      <h3>🌴 Tom's Holiday</h3>
+      <p id="lsBeg">Tom is at the beach. Every morning he swims in the sea. Today he is building a sandcastle with his sister. They are having a great time!</p>
+      <button class="lb" onclick="speak(document.getElementById('lsBeg').innerText)">🎧 Listen</button>
+      <button class="lb" onclick="stopSpeak()" style="background:rgba(255,255,255,.25);color:#fff">⏹ Stop</button>
+    </div>
+    <div class="ga"><p style="font-weight:700;margin-bottom:12px">🎯 Listening tasks:</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;padding:0">
+        <li>👂 How many activities do you hear? → <strong>Count them!</strong></li>
+        <li>📝 Write down the <strong>Present Simple</strong> verbs you hear.</li>
+        <li>📝 Write down the <strong>Present Continuous</strong> verbs you hear.</li>
+        <li>🔁 Listen again and check your answers!</li>
+      </ul>
+    </div>
+  </div>
+  <div id="ls-int" class="diff-panel">
+    <div class="ls-card">
+      <h3>🏕️ Sarah's Camp</h3>
+      <p id="lsInt">Every summer, Sarah goes to a camp in the mountains. She usually swims in the lake and rides her bike on the trails. This week, she is learning to kayak and taking photos of animals. She doesn't use her phone at camp. She loves being in nature!</p>
+      <button class="lb" onclick="speak(document.getElementById('lsInt').innerText)">🎧 Listen</button>
+      <button class="lb" onclick="stopSpeak()" style="background:rgba(255,255,255,.25);color:#fff">⏹ Stop</button>
+    </div>
+    <div class="ga"><p style="font-weight:700;margin-bottom:12px">🎯 Listening tasks:</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;padding:0">
+        <li>👂 What <strong>two new activities</strong> is Sarah doing this week?</li>
+        <li>📝 Find <strong>3 Present Simple</strong> and <strong>3 Present Continuous</strong> verbs.</li>
+        <li>🔍 What does Sarah NOT do at camp? Why not?</li>
+        <li>🗣️ Repeat the story out loud after listening!</li>
+      </ul>
+    </div>
+  </div>
+  <div id="ls-adv" class="diff-panel">
+    <div class="ls-card">
+      <h3>✈️ Mr. Rivera's Adventures</h3>
+      <p id="lsAdv">Mr. Rivera is a travel writer who visits a new country every month. He writes about local food and culture for a magazine. Right now, he is staying in Japan. He is exploring temples in Kyoto and trying new dishes every day. He doesn't speak Japanese, but he uses a translation app. His blog is getting more popular every day, and thousands of people are following his adventures online!</p>
+      <button class="lb" onclick="speak(document.getElementById('lsAdv').innerText)">🎧 Listen</button>
+      <button class="lb" onclick="stopSpeak()" style="background:rgba(255,255,255,.25);color:#fff">⏹ Stop</button>
+    </div>
+    <div class="ga"><p style="font-weight:700;margin-bottom:12px">🎯 Advanced tasks:</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;padding:0">
+        <li>📊 Count ALL Present Simple and Present Continuous verbs — how many of each?</li>
+        <li>🔍 Why does Mr. Rivera use a translation app? What does this tell us about him?</li>
+        <li>✍️ Write 3 sentences about your own travel routine using both tenses.</li>
+        <li>🗣️ Summarise the story in your own words in 2 sentences.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 12. VIDEOS ══════════════════ -->
+<section id="videos">
+  <h2 class="st">▶️ Learning Videos</h2>
+  <p class="ss">Watch and learn! 🎬</p>
+  <div class="vgr">
+    <div class="vcrd">
+      <iframe src="https://www.youtube.com/embed/uG_YXvhzcf8" title="Video 1" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe>
+      <div class="vlbl">🎬 Free Time Vocabulary</div>
+    </div>
+    <div class="vcrd">
+      <iframe src="https://www.youtube.com/embed/UikddJ2LNx8" title="Video 2" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe>
+      <div class="vlbl">🎬 Holiday Activities Song</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 13. EXTRA ══════════════════ -->
+<section id="practice">
+  <h2 class="st">🔗 Extra Practice</h2>
+  <p class="ss">More exercises to practise online!</p>
+  <div class="pcards">
+    <div class="pc"><span class="pc-em">📝</span><h4>Worksheet 1</h4><p>Present Simple &amp; Free Time vocabulary.</p><a class="bp" href="https://www.liveworksheets.com/worksheet/en/esl-grammar/45394" target="_blank" rel="noopener">Open 🔗</a></div>
+    <div class="pc"><span class="pc-em">🎯</span><h4>Worksheet 2</h4><p>Present Continuous activities.</p><a class="bp" href="https://www.liveworksheets.com/worksheet/en/esl-grammar/1448818" target="_blank" rel="noopener">Open 🔗</a></div>
+    <div class="pc"><span class="pc-em">🏆</span><h4>Worksheet 3</h4><p>Both tenses challenge.</p><a class="bp" href="https://www.liveworksheets.com/es/worksheet/en/grammar/1521739" target="_blank" rel="noopener">Open 🔗</a></div>
+  </div>
+</section>
+
+</div><!-- /pw -->
+
+<!-- Achievement Toast -->
+<div class="toast" id="toast">🏆 <span id="toastTxt"></span></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+/* ════════════════════════════════════
+   GLOBAL STATE
+════════════════════════════════════ */
+let totalScore   = 0;
+let matchScore   = 0;
+let visited      = {};
+
+/* ════════════════════════════════════
+   NAV
+════════════════════════════════════ */
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nl').classList.remove('open');
+  document.getElementById('hb').classList.remove('open');
+  visited[id]=true;
+  updateProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('hb').addEventListener('click',()=>{
+  document.getElementById('hb').classList.toggle('open');
+  document.getElementById('nl').classList.toggle('open');
+});
+
+/* ════════════════════════════════════
+   SCORE & PROGRESS
+════════════════════════════════════ */
+function addPts(n){
+  totalScore+=n;
+  document.getElementById('navScore').textContent=`⭐ ${totalScore} pts`;
+  checkAch();
+}
+function updateProg(){
+  const all=['home','vocabulary','matching','quiz','fillblank','truefalse','unscramble','wordsort','storyGaps','reading','listening','videos','practice'];
+  const pct=Math.round(Object.keys(visited).length/all.length*100);
+  document.getElementById('progFill').style.width=pct+'%';
+}
+function checkAch(){
+  const milestones={10:'⭐ 10 points! Great start!',30:'🎯 30 points! You\'re on fire!',60:'🔥 60 points! Superstar!',100:'🏆 100 points! English Champion!',150:'👑 150 points! Master level!'};
+  if(milestones[totalScore]) toast(milestones[totalScore]);
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastTxt').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+function resetGame(){
+  totalScore=0;matchScore=0;visited={};
+  document.getElementById('navScore').textContent='⭐ 0 pts';
+  document.getElementById('progFill').style.width='0%';
+  ['matchScore','fibScore','tfScore','scScore','wsScore','sgScore','qScore'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='0';});
+  go('home'); toast('🔄 Game reset! Good luck!');
+}
+
+/* ════════════════════════════════════
+   DIFFICULTY TABS (generic)
+════════════════════════════════════ */
+function switchDiff(game, diff, btn){
+  const parent=btn.closest('.diff-tabs');
+  parent.querySelectorAll('.diff-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const section=btn.closest('section');
+  section.querySelectorAll('.diff-panel').forEach(p=>p.classList.remove('active'));
+  const panel=document.getElementById(game+'-'+diff);
+  if(panel) panel.classList.add('active');
+}
+
+/* ════════════════════════════════════
+   SPEECH
+════════════════════════════════════ */
+function speak(txt){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='en-US';u.rate=0.82;u.pitch=1.1;
+  window.speechSynthesis.speak(u);
+}
+function stopSpeak(){if(window.speechSynthesis)window.speechSynthesis.cancel();}
+
+/* ════════════════════════════════════
+   VOCABULARY DATA
+   Teacher: add/change items here
+════════════════════════════════════ */
+const vocabBeg=[
+  {w:'swimming',e:'🏊',s:'I am swimming in the pool.'},
+  {w:'playing soccer',e:'⚽',s:'He plays soccer every day.'},
+  {w:'watching TV',e:'📺',s:'They watch TV in the evening.'},
+  {w:'reading a book',e:'📚',s:'She reads a book at night.'},
+  {w:'camping',e:'⛺',s:'We go camping in the summer.'},
+  {w:'traveling',e:'✈️',s:'They travel every year.'},
+  {w:'going to the beach',e:'🏖️',s:'I go to the beach on weekends.'},
+  {w:'riding a bike',e:'🚴',s:'He rides his bike every morning.'},
+];
+const vocabInt=[
+  {w:'playing tennis',e:'🎾',s:'She plays tennis twice a week.'},
+  {w:'hiking',e:'🥾',s:'They are hiking in the mountains.'},
+  {w:'taking photos',e:'📷',s:'He is taking photos of the sunset.'},
+  {w:'cooking',e:'🍳',s:'My mum is cooking dinner right now.'},
+  {w:'dancing',e:'💃',s:'She dances at the studio on Fridays.'},
+  {w:'fishing',e:'🎣',s:'My dad goes fishing every Sunday.'},
+  {w:'playing video games',e:'🎮',s:'They play video games after school.'},
+  {w:'painting',e:'🎨',s:'She is painting a picture today.'},
+  {w:'kayaking',e:'🚣',s:'We are kayaking on the river.'},
+  {w:'stargazing',e:'🔭',s:'They stargaze every clear night.'},
+];
+const vocabAdv=[
+  {w:'volunteering',e:'🤝',s:'He volunteers at the shelter on weekends.'},
+  {w:'practising yoga',e:'🧘',s:'She practises yoga every morning.'},
+  {w:'exploring ruins',e:'🏛️',s:'They are exploring ancient ruins.'},
+  {w:'snorkelling',e:'🤿',s:'We are snorkelling near the coral reef.'},
+  {w:'rock climbing',e:'🧗',s:'He goes rock climbing every Saturday.'},
+  {w:'attending a festival',e:'🎡',s:'They are attending a music festival.'},
+  {w:'writing a travel blog',e:'✍️',s:'She writes a travel blog every week.'},
+  {w:'learning a language',e:'🗣️',s:'I am learning Spanish this summer.'},
+  {w:'birdwatching',e:'🦜',s:'He goes birdwatching in the park.'},
+  {w:'skateboarding',e:'🛹',s:'They are skateboarding at the park now.'},
+  {w:'surfing',e:'🏄',s:'She surfs every morning before school.'},
+  {w:'gardening',e:'🌱',s:'My grandmother is gardening in the yard.'},
+];
+
+function buildVocabGrid(items, gridId){
+  const g=document.getElementById(gridId);
+  if(!g)return;
+  g.innerHTML=items.map(item=>`
+    <div class="vc" onclick="speak('${item.s}')">
+      <span class="vc-em">${item.e}</span>
+      <div class="vc-w">${item.w}</div>
+      <div class="vc-sent">"${item.s}"</div>
+      <button class="listen-btn" onclick="event.stopPropagation();speak('${item.w}')">🔊 Listen</button>
+    </div>`).join('');
+}
+
+/* ════════════════════════════════════
+   MATCHING GAME
+════════════════════════════════════ */
+let selW=null, selE=null, currentMatchDiff='beg';
+
+const matchPool={
+  beg:  vocabBeg.slice(0,4),
+  int:  vocabBeg.concat(vocabInt).slice(0,6),
+  adv:  vocabBeg.concat(vocabInt).slice(0,8)
+};
+
+function initMatch(diff){
+  currentMatchDiff=diff;
+  matchScore=0;
+  selW=null;selE=null;
+  document.getElementById('matchFb').innerHTML='';
+  document.getElementById('matchScore').textContent='0';
+
+  const pairs=[...matchPool[diff]].sort(()=>Math.random()-.5);
+  const shuffledE=[...pairs].sort(()=>Math.random()-.5);
+
+  document.getElementById('matchPanel').innerHTML=`
+    <div class="match-wrap">
+      <div class="mc-col"><h4>📝 Words</h4><div id="mWords">${pairs.map(p=>`<div class="mi" id="mw-${p.w.replace(/\s/g,'_')}" onclick="selMatchW('${p.w.replace(/\s/g,'_')}')">📝 ${p.w}</div>`).join('')}</div></div>
+      <div class="mc-col"><h4>🖼️ Emojis</h4><div id="mEmojis">${shuffledE.map(p=>`<div class="mi" id="me-${p.w.replace(/\s/g,'_')}" onclick="selMatchE('${p.w.replace(/\s/g,'_')}')">${p.e}</div>`).join('')}</div></div>
+    </div>`;
+}
+function selMatchW(key){
+  const el=document.getElementById('mw-'+key);
+  if(!el||el.classList.contains('mat'))return;
+  if(selW){const prev=document.getElementById('mw-'+selW);if(prev)prev.classList.remove('sel');}
+  selW=key; el.classList.add('sel'); tryMatch2();
+}
+function selMatchE(key){
+  const el=document.getElementById('me-'+key);
+  if(!el||el.classList.contains('mat'))return;
+  if(selE){const prev=document.getElementById('me-'+selE);if(prev)prev.classList.remove('sel');}
+  selE=key; el.classList.add('sel'); tryMatch2();
+}
+function tryMatch2(){
+  if(!selW||!selE)return;
+  const fb=document.getElementById('matchFb');
+  if(selW===selE){
+    ['mw-'+selW,'me-'+selE].forEach(id=>{const el=document.getElementById(id);el.classList.add('mat');el.classList.remove('sel');});
+    matchScore+=2; addPts(2);
+    document.getElementById('matchScore').textContent=matchScore;
+    fb.innerHTML='<span class="fb fb-ok">✅ Correct! +2 ⭐</span>';
+    const all=document.querySelectorAll('#matchPanel .mi');
+    if([...all].every(m=>m.classList.contains('mat'))){
+      setTimeout(()=>{fb.innerHTML='<span class="fb fb-ok">🏆 All matched! Brilliant!</span>';toast('🎯 Matching Master!');},400);
+    }
+  } else {
+    ['mw-'+selW,'me-'+selE].forEach(id=>{const el=document.getElementById(id);el.classList.add('err');});
+    fb.innerHTML='<span class="fb fb-no">❌ Try again! 💪</span>';
+    setTimeout(()=>{
+      ['mw-'+selW,'me-'+selE].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('err','sel');});
+    },700);
+  }
+  selW=null; selE=null;
+}
+
+/* ════════════════════════════════════
+   QUIZ DATA
+   Teacher: add/edit questions here
+════════════════════════════════════ */
+const quizData={
+  beg:[
+    {q:"She ___ swimming every weekend.",     opts:["play","plays","playing"],   cor:1, hint:"She + verb+s (Present Simple)"},
+    {q:"They ___ watching TV right now.",      opts:["are","is","am"],            cor:0, hint:"They + are (Present Continuous)"},
+    {q:"I usually ___ to the beach in summer.",opts:["goes","go","going"],        cor:1, hint:"I + base verb (Present Simple)"},
+    {q:"Look! He ___ a sandcastle.",           opts:["builds","build","is building"],cor:2,hint:"Look! = happening now → Present Continuous"},
+    {q:"My family ___ camping every summer.",  opts:["go","goes","is going"],     cor:0, hint:"My family = plural → base verb"},
+    {q:"She ___ her bike right now.",          opts:["rides","ride","is riding"], cor:2, hint:"right now → Present Continuous"},
+    {q:"We ___ TV every Friday night.",        opts:["watch","watches","are watching"],cor:0,hint:"We + base verb (Present Simple)"},
+    {q:"He ___ soccer at the moment.",         opts:["plays","play","is playing"],cor:2, hint:"at the moment → Present Continuous"},
+  ],
+  int:[
+    {q:"Tom _____(swim) in the sea every morning. (Present Simple)",opts:["swim","swims","is swimming"],cor:1,hint:"Tom = he/she/it → verb+s"},
+    {q:"Right now, she _____(take) photos of the animals.",opts:["takes","take","is taking"],cor:2,hint:"Right now → Present Continuous: is + verb-ing"},
+    {q:"They never _____(travel) by plane.",opts:["travel","travels","are travelling"],cor:0,hint:"They + base verb (Present Simple)"},
+    {q:"Shhh! The baby _____(sleep).",opts:["sleeps","sleep","is sleeping"],cor:2,hint:"Shhh → happening now → Present Continuous"},
+    {q:"Jake usually _____(read) before bed.",opts:["reads","read","is reading"],cor:0,hint:"Usually = routine → Present Simple"},
+    {q:"What _____ they _____ at the moment? (do)",opts:["do/do","are/doing","does/do"],cor:1,hint:"At the moment → Present Continuous question"},
+    {q:"She _____(not/like) camping in the rain.",opts:["doesn't like","don't like","isn't liking"],cor:0,hint:"Stative verb 'like' = Present Simple negative"},
+    {q:"The children _____(build) a treehouse this week.",opts:["build","builds","are building"],cor:2,hint:"This week → Present Continuous"},
+    {q:"He _____(go) to the beach every Sunday.",opts:["go","goes","is going"],cor:1,hint:"He + verb+s (Present Simple)"},
+    {q:"I _____(not/watch) TV right now — I _____(study).",opts:["don't watch / study","am not watching / am studying","isn't watching / is studying"],cor:1,hint:"Right now → both Present Continuous"},
+  ],
+  adv:[
+    {q:"By the time we arrived, she _____ already _____ (pack) her bags. Wait — she _____ (pack) them NOW.",opts:["had packed / is packing","is packing / packs","packs / is packing"],cor:0,hint:"Past Perfect vs Present Continuous in context"},
+    {q:"'He _____(always/leave) his things everywhere!' (annoyed)",opts:["always leaves","is always leaving","always is leaving"],cor:1,hint:"Annoying habit → Present Continuous + always"},
+    {q:"These days, more people _____(choose) eco-friendly holidays.",opts:["choose","are choosing","chooses"],cor:1,hint:"'These days' = current trend → Present Continuous"},
+    {q:"She _____(not/understand) why he _____(not/come) to the party.",opts:["doesn't understand / isn't coming","isn't understanding / doesn't come","don't understand / is not coming"],cor:0,hint:"'understand' is stative; 'come' = future arrangement"},
+    {q:"The river _____(flow) faster this month due to the rain.",opts:["flows","is flowing","flow"],cor:1,hint:"Temporary situation → Present Continuous"},
+    {q:"Every time I _____(visit) Paris, I _____(feel) inspired.",opts:["visit / feel","am visiting / am feeling","visits / feels"],cor:0,hint:"Habitual action → Present Simple for both clauses"},
+    {q:"Excuse me, _____ you _____(sit) here? (is this seat taken?)",opts:["do / sit","are / sitting","is / sitting"],cor:1,hint:"Happening now → Present Continuous question"},
+    {q:"Scientists _____(discover) that exercise _____(improve) mood.",opts:["discover / improves","are discovering / is improving","discovers / improve"],cor:0,hint:"General truth → Present Simple"},
+    {q:"She _____(think) about travelling to Japan this summer.",opts:["thinks","is thinking","think"],cor:1,hint:"'think about' = cognitive process → Present Continuous"},
+    {q:"My cat _____(sleep) all day but _____(play) all night!",opts:["is sleeping / plays","sleeps / is playing","sleeps / plays"],cor:2,hint:"Habitual routine → Present Simple for both"},
+  ]
+};
+let currentQuizDiff='beg';
+let quizAnswered=0; let quizScoreVal=0;
+
+function initQuiz(diff){
+  currentQuizDiff=diff;
+  quizAnswered=0; quizScoreVal=0;
+  const qs=quizData[diff];
+  document.getElementById('qScore').textContent='0';
+  document.getElementById('qTotal').textContent=qs.length;
+  document.getElementById('quizFb').innerHTML='';
+  const cont=document.getElementById('quizCont');
+  cont.innerHTML='';
+  const colors={beg:'#E8F5E9',int:'#E3F2FD',adv:'#FFF3E0'};
+  const labels={beg:'🟢 Beginner',int:'🔵 Intermediate',adv:'🔴 Advanced'};
+  qs.forEach((q,qi)=>{
+    const opts=q.opts.map((o,oi)=>`<button class="qo" id="qo-${qi}-${oi}" onclick="checkQ(${qi},${oi},'${diff}')">${String.fromCharCode(97+oi)}) ${o}</button>`).join('');
+    cont.innerHTML+=`<div class="qq">
+      <span class="diff-label" style="background:${colors[diff]};color:#333">${labels[diff]}</span>
+      <p>${qi+1}. ${q.q}</p>
+      <div class="qopts">${opts}</div>
+      <div id="qfb-${qi}" style="margin-top:7px;font-size:.84rem;color:#607D8B"></div>
+    </div>`;
+  });
+}
+function checkQ(qi,chosen,diff){
+  const q=quizData[diff][qi];
+  document.querySelectorAll(`[id^="qo-${qi}-"]`).forEach(b=>b.disabled=true);
+  if(chosen===q.cor){
+    document.getElementById(`qo-${qi}-${chosen}`).classList.add('cor');
+    document.getElementById(`qfb-${qi}`).innerHTML='✅ '+q.hint;
+    quizScoreVal++; addPts(1);
+    document.getElementById('qScore').textContent=quizScoreVal;
+  } else {
+    document.getElementById(`qo-${qi}-${chosen}`).classList.add('wrg');
+    document.getElementById(`qo-${qi}-${q.cor}`).classList.add('cor');
+    document.getElementById(`qfb-${qi}`).innerHTML='❌ Tip: '+q.hint;
+  }
+  quizAnswered++;
+  if(quizAnswered===quizData[diff].length){
+    document.getElementById('quizFb').innerHTML=`<span class="fb fb-ok">🎉 Quiz done! ${quizScoreVal}/${quizData[diff].length}</span>`;
+    if(quizScoreVal===quizData[diff].length) toast('🌟 Perfect Quiz Score!');
+  }
+}
+
+/* ════════════════════════════════════
+   FILL IN THE BLANK
+   Teacher: edit sentences below
+════════════════════════════════════ */
+const fibData={
+  beg:[
+    {sent:"She ___ (swim) every morning.",    ans:"swims",   hint:"She + swim + s"},
+    {sent:"They ___ (watch) TV right now.",   ans:"are watching", hint:"They + are + watch+ing"},
+    {sent:"I ___ (read) a book at the moment.",ans:"am reading",hint:"I + am + read+ing"},
+    {sent:"He ___ (play) soccer on Sundays.", ans:"plays",   hint:"He + play + s"},
+    {sent:"We ___ (go) to the beach every summer.",ans:"go", hint:"We + base verb"},
+    {sent:"Look! She ___ (ride) her bike!",   ans:"is riding",hint:"Look = now → is + ride+ing"},
+  ],
+  int:[
+    {sent:"Sarah usually ___ (go) camping in July.",  ans:"goes",       hint:"go + es (she)"},
+    {sent:"Right now, Jake ___ (take) photos.",       ans:"is taking",  hint:"Right now → is + take-ing"},
+    {sent:"They ___ not ___ (like) rainy holidays.",  ans:"do not like",hint:"Present Simple negative"},
+    {sent:"The kids ___ (build) a treehouse this week.",ans:"are building",hint:"This week → Present Continuous"},
+    {sent:"My dad ___ (fish) every Sunday morning.",  ans:"fishes",     hint:"fish → fishes (he/she/it)"},
+    {sent:"She ___ (not/watch) TV — she ___ (study).",ans:"isn't watching / is studying",hint:"Right now → both Continuous"},
+    {sent:"What ___ you ___ (do) this weekend?",      ans:"are you doing",hint:"Future plan → Present Continuous"},
+    {sent:"He always ___ (forget) his sunscreen!",    ans:"forgets",    hint:"always + routine → Simple"},
+  ],
+  adv:[
+    {sent:"Scientists ___ (discover) a new species this year.",ans:"are discovering",hint:"This year = ongoing → Continuous"},
+    {sent:"She ___ (think) about changing her career.",       ans:"is thinking",    hint:"think about = Continuous"},
+    {sent:"He ___ (always/leave) things everywhere! (annoyed)",ans:"is always leaving",hint:"Annoyed habit → is always + -ing"},
+    {sent:"Water ___ (boil) at 100 degrees Celsius.",        ans:"boils",          hint:"Scientific fact → Present Simple"},
+    {sent:"More tourists ___ (visit) this region these days.",ans:"are visiting",   hint:"Current trend → Continuous"},
+    {sent:"I ___ (not/understand) why she ___ (cry).",       ans:"don't understand / is crying",hint:"Stative vs Continuous"},
+    {sent:"The company ___ (expand) rapidly at the moment.", ans:"is expanding",   hint:"At the moment → Continuous"},
+    {sent:"He rarely ___ (miss) his morning yoga class.",    ans:"misses",         hint:"Rarely = frequency → Simple"},
+    {sent:"They ___ (learn) three languages simultaneously this semester.",ans:"are learning",hint:"Temporary → Continuous"},
+    {sent:"This river ___ (flow) faster than usual this month.",ans:"is flowing",  hint:"Temporary change → Continuous"},
+  ]
+};
+let currentFibDiff='beg';
+let fibScoreVal=0;
+
+function initFib(diff){
+  currentFibDiff=diff;
+  fibScoreVal=0;
+  document.getElementById('fibScore').textContent='0';
+  document.getElementById('fibFb').innerHTML='';
+  const cont=document.getElementById('fibCont');
+  cont.innerHTML='';
+  fibData[diff].forEach((item,i)=>{
+    cont.innerHTML+=`<div class="fib-q">
+      <p>${i+1}. ${item.sent}</p>
+      <input class="fib-input" id="fib-${i}" type="text" placeholder="Type your answer…"/>
+      <span id="fibhint-${i}" style="font-size:.82rem;margin-left:8px;color:#607D8B"></span>
+    </div>`;
+  });
+}
+function checkFib(){
+  const diff=currentFibDiff;
+  let score=0;
+  fibData[diff].forEach((item,i)=>{
+    const inp=document.getElementById('fib-'+i);
+    const hint=document.getElementById('fibhint-'+i);
+    if(!inp)return;
+    const val=inp.value.trim().toLowerCase();
+    const correctAnswers=item.ans.toLowerCase().split('/').map(a=>a.trim());
+    if(correctAnswers.includes(val)){
+      inp.classList.add('cor'); inp.classList.remove('wrg');
+      hint.textContent='✅ Correct!';
+      score++;
+    } else {
+      inp.classList.add('wrg'); inp.classList.remove('cor');
+      hint.textContent=`❌ → ${item.ans} (${item.hint})`;
+    }
+  });
+  fibScoreVal=score; addPts(score*2);
+  document.getElementById('fibScore').textContent=score;
+  document.getElementById('fibFb').innerHTML=`<span class="fb ${score===fibData[diff].length?'fb-ok':'fb-no'}">${score===fibData[diff].length?'🏆 Perfect! All correct!':'You got '+score+'/'+fibData[diff].length+'. Check your hints!'}</span>`;
+  if(score===fibData[diff].length) toast('✏️ Fill-in Master!');
+}
+
+/* ════════════════════════════════════
+   TRUE / FALSE
+   Teacher: edit statements below
+════════════════════════════════════ */
+const tfData={
+  beg:[
+    {s:'"I plays soccer" is correct.',                  ans:false, exp:'Should be: I play soccer (I + base verb)'},
+    {s:'"She is swimming right now" is correct.',       ans:true,  exp:'✅ Present Continuous: she + is + swimming'},
+    {s:'"They watching TV" is correct.',                ans:false, exp:'Missing "are": They ARE watching TV'},
+    {s:'"He swims every morning" is correct.',          ans:true,  exp:'✅ He + swim+s (Present Simple)'},
+    {s:'"We are go to the beach" is correct.',          ans:false, exp:'Should be: We are GOING to the beach'},
+    {s:'"Look! They are playing!" is correct.',         ans:true,  exp:'✅ Look = right now → Present Continuous'},
+    {s:'"She ride her bike every day" is correct.',     ans:false, exp:'Should be: She rides her bike (she + verb+s)'},
+    {s:'"I am reading a book now" is correct.',         ans:true,  exp:'✅ I + am + read+ing (Present Continuous)'},
+  ],
+  int:[
+    {s:'"He is always forgetting things" can show annoyance.',     ans:true,  exp:'✅ is + always + -ing expresses annoyed habit'},
+    {s:'"I am knowing the answer" is correct grammar.',            ans:false, exp:'Know is stative → I know the answer'},
+    {s:'"She goes to the gym twice a week" uses Present Simple.',  ans:true,  exp:'✅ Routine/habit = Present Simple'},
+    {s:'"They are travelling to Paris next week" can be correct.', ans:true,  exp:'✅ Future arrangement → Present Continuous'},
+    {s:'"Water is boiling at 100°C" is always correct.',          ans:false, exp:'General truth → Water boils at 100°C (Simple)'},
+    {s:'"I am not understanding this lesson" is correct.',         ans:false, exp:'Understand = stative → I don\'t understand'},
+    {s:'"He works in London" can mean he works there regularly.',  ans:true,  exp:'✅ Present Simple = permanent/regular situation'},
+    {s:'"These days, people are using less plastic" is correct.',  ans:true,  exp:'✅ Current trend → Present Continuous'},
+  ],
+  adv:[
+    {s:'"Scientists are discovering that coffee is healthy" is naturally correct.',  ans:true, exp:'✅ Ongoing research → Continuous; fact → Simple'},
+    {s:'"I\'m always losing my keys!" expresses an annoying habit.',                ans:true, exp:'✅ Always + Continuous = irritating repeated action'},
+    {s:'"She is resembling her mother" is naturally correct.',                       ans:false,exp:'Resemble = stative → She resembles her mother'},
+    {s:'"The glacier is melting faster this decade" uses the correct tense.',        ans:true, exp:'✅ Ongoing temporary change → Continuous'},
+    {s:'"He is thinking the project is a bad idea" is correct.',                    ans:false,exp:'Think (opinion) = stative → He thinks…'},
+    {s:'"More children are becoming interested in coding these days" is correct.',   ans:true, exp:'✅ Current trend → Continuous'},
+    {s:'"She has a headache but is feeling better now" is fully correct.',           ans:true, exp:'✅ Have (possession) = Simple; feel (change) = Continuous'},
+    {s:'"We are knowing each other for ten years" is correct.',                     ans:false,exp:'Know = stative → We have known each other (or: We know)'},
+    {s:'"The company is employing over 500 people" can be correct.',                ans:true, exp:'✅ State can be Continuous in business contexts'},
+    {s:'"I am loving this holiday!" is always grammatically wrong.',                ans:false,exp:'Marketing/informal use of love (Continuous) is now common'},
+  ]
+};
+let currentTFDiff='beg';
+let tfScoreVal=0;
+let tfAnswered=0;
+
+function initTF(diff){
+  currentTFDiff=diff;
+  tfScoreVal=0; tfAnswered=0;
+  document.getElementById('tfScore').textContent='0';
+  document.getElementById('tfFb').innerHTML='';
+  const cont=document.getElementById('tfCont');
+  cont.innerHTML='';
+  tfData[diff].forEach((item,i)=>{
+    cont.innerHTML+=`<div class="tf-q">
+      <p>${i+1}. ${item.s}</p>
+      <div class="tf-btns">
+        <button class="tf-btn tf-t" id="tf-t-${i}" onclick="checkTF(${i},true,'${diff}')">✅ TRUE</button>
+        <button class="tf-btn tf-f" id="tf-f-${i}" onclick="checkTF(${i},false,'${diff}')">❌ FALSE</button>
+      </div>
+      <div id="tfexp-${i}" style="font-size:.82rem;margin-top:6px;color:#607D8B"></div>
+    </div>`;
+  });
+}
+function checkTF(i, ans, diff){
+  const item=tfData[diff][i];
+  document.getElementById('tf-t-'+i).disabled=true;
+  document.getElementById('tf-f-'+i).disabled=true;
+  const exp=document.getElementById('tfexp-'+i);
+  if(ans===item.ans){
+    exp.innerHTML='<span style="color:var(--green-d)">✅ Correct! '+item.exp+'</span>';
+    tfScoreVal++; addPts(1);
+    document.getElementById('tfScore').textContent=tfScoreVal;
+  } else {
+    exp.innerHTML='<span style="color:#C62828">❌ '+item.exp+'</span>';
+  }
+  tfAnswered++;
+  if(tfAnswered===tfData[diff].length){
+    document.getElementById('tfFb').innerHTML=`<span class="fb ${tfScoreVal===tfData[diff].length?'fb-ok':'fb-no'}">🎯 ${tfScoreVal}/${tfData[diff].length} correct!</span>`;
+    if(tfScoreVal===tfData[diff].length) toast('✅ True/False Champion!');
+  }
+}
+
+/* ════════════════════════════════════
+   UNSCRAMBLE
+   Teacher: add sentences below
+════════════════════════════════════ */
+const scData={
+  beg:[
+    {w:['playing','is','soccer','he'],           ans:'he is playing soccer'},
+    {w:['every','swim','I','morning'],            ans:'i swim every morning'},
+    {w:['are','they','watching','TV'],            ans:'they are watching tv'},
+    {w:['beach','the','to','going','she','is'],   ans:'she is going to the beach'},
+    {w:['book','reading','a','I','am'],           ans:'i am reading a book'},
+    {w:['camps','summer','every','family','my'],  ans:'my family camps every summer'},
+    {w:['bike','his','riding','is','he'],         ans:'he is riding his bike'},
+    {w:['in','are','they','pool','the','swimming'],ans:'they are swimming in the pool'},
+  ],
+  int:[
+    {w:['kayaking','learning','she','is','to'],               ans:'she is learning to kayak'},
+    {w:['twice','plays','he','week','a','tennis'],            ans:'he plays tennis twice a week'},
+    {w:['do','not','mountains','like','they','the'],          ans:'they do not like the mountains'},
+    {w:['watching','right','are','stars','they','now','the'], ans:'they are watching the stars right now'},
+    {w:['always','forgets','he','his','sunscreen'],           ans:'he always forgets his sunscreen'},
+    {w:['this','treehouse','building','a','are','week','they'],ans:'they are building a treehouse this week'},
+    {w:['usually','camp','go','they','to','summer','every'],  ans:'they usually go to camp every summer'},
+    {w:['lake','swimming','Jake','in','the','is'],            ans:'jake is swimming in the lake'},
+    {w:['me','excuse','you','sitting','are','here'],          ans:'excuse me are you sitting here'},
+  ],
+  adv:[
+    {w:['these','people','are','eco-friendly','more','choosing','days','holidays'],       ans:'these days more people are choosing eco-friendly holidays'},
+    {w:['opinion','I','not','share','do','your'],                                        ans:'i do not share your opinion'},
+    {w:['year','scientist','every','she','new','a','to','travels','country'],             ans:'she travels to a new country every year'},
+    {w:['rapidly','company','expanding','the','is','moment','at','the'],                 ans:'the company is expanding rapidly at the moment'},
+    {w:['improving','his','is','rapidly','blog','these','days'],                         ans:'his blog is improving rapidly these days'},
+    {w:['lessons','English','missing','always','is','he','his'],                         ans:'he is always missing his english lessons'},
+    {w:['understand','stative','verbs','I','do','not','always'],                         ans:'i do not always understand stative verbs'},
+    {w:['living','abroad','year','for','she','a','has','been'],                          ans:'she has been living abroad for a year'},
+  ]
+};
+let currentScDiff='beg';
+let currentScIdx=0;
+let scChosen=[];
+let scScoreVal=0;
+
+function initSc(diff,idx){
+  currentScDiff=diff; currentScIdx=idx; scChosen=[];
+  document.getElementById('scFb').innerHTML='';
+  const sent=scData[diff][idx];
+  const scrambled=[...sent.w].sort(()=>Math.random()-.5);
+  document.getElementById('scPrompt').textContent=`Sentence ${idx+1}/${scData[diff].length}`;
+  document.getElementById('scWords').innerHTML=scrambled.map((w,i)=>`<button class="wc" id="sc-${i}" onclick="addSc('${w.replace(/'/g,"\\'")}',${i})">${w}</button>`).join('');
+  document.getElementById('scAns').innerHTML='<span class="a-hint">Your answer here…</span>';
+}
+function addSc(w,idx){
+  const el=document.getElementById('sc-'+idx); if(!el||el.classList.contains('used'))return;
+  el.classList.add('used'); scChosen.push({w,idx}); renderSc();
+}
+function removeSc(pos){
+  const item=scChosen.splice(pos,1)[0];
+  document.getElementById('sc-'+item.idx).classList.remove('used'); renderSc();
+}
+function renderSc(){
+  const ans=document.getElementById('scAns');
+  ans.innerHTML=scChosen.length?scChosen.map((it,i)=>`<span class="ac" onclick="removeSc(${i})">${it.w}</span>`).join(''):'<span class="a-hint">Your answer here…</span>';
+}
+function checkSc(){
+  const fb=document.getElementById('scFb');
+  const correct=scData[currentScDiff][currentScIdx].ans;
+  const user=scChosen.map(i=>i.w).join(' ').toLowerCase().trim();
+  if(user===correct){
+    fb.innerHTML='<span class="fb fb-ok">✅ Correct! +3 ⭐</span>';
+    scScoreVal+=3; addPts(3);
+    document.getElementById('scScore').textContent=scScoreVal;
+  } else {
+    fb.innerHTML=`<span class="fb fb-no">❌ Correct: <em>${correct}</em></span>`;
+  }
+}
+function nextSc(){
+  const next=(currentScIdx+1)%scData[currentScDiff].length;
+  initSc(currentScDiff,next);
+}
+
+/* ════════════════════════════════════
+   WORD SORT
+   Teacher: edit sentences below
+════════════════════════════════════ */
+const wsData={
+  beg:{
+    PS:["I play soccer on weekends.","She swims every morning.","He rides his bike on Sundays."],
+    PC:["They are watching TV now.","She is reading a book.","He is playing soccer."]
+  },
+  int:{
+    PS:["She goes camping every summer.","He always forgets his sunscreen.","They usually travel by train.","My dad fishes every Sunday."],
+    PC:["Jake is taking photos right now.","She is learning to kayak this week.","They are building a treehouse.","We are watching the stars tonight."]
+  },
+  adv:{
+    PS:["Water boils at 100 degrees Celsius.","She resembles her mother a lot.","He understands the grammar rule.","Scientists know the effects of CO2.","The sun rises in the east."],
+    PC:["More people are choosing eco holidays.","The glacier is melting rapidly.","She is always losing her keys!","The company is expanding this year.","They are learning three languages."]
+  }
+};
+let currentWSDiff='beg';
+let wsSelectedItem=null;
+let wsPlaced={};
+
+function initWS(diff){
+  currentWSDiff=diff;
+  wsPlaced={}; wsSelectedItem=null;
+  document.getElementById('wsFb').innerHTML='';
+  document.getElementById('wsScore').textContent='0';
+  const all=[...wsData[diff].PS,...wsData[diff].PC].sort(()=>Math.random()-.5);
+  document.getElementById('wsPool').innerHTML=all.map((s,i)=>`<span class="cat-item" id="wsi-${i}" onclick="wsSelect('${s.replace(/'/g,"\\'")}',${i})">${s}</span>`).join('');
+  document.getElementById('wsDropPS').innerHTML='';
+  document.getElementById('wsDropPC').innerHTML='';
+}
+function wsSelect(s,idx){
+  if(wsPlaced[idx])return;
+  document.querySelectorAll('.cat-item').forEach(el=>el.style.background='');
+  wsSelectedItem={s,idx};
+  document.getElementById('wsi-'+idx).style.background='var(--yellow)';
+}
+function wsPlace(cat){
+  if(!wsSelectedItem)return;
+  const {s,idx}=wsSelectedItem;
+  wsPlaced[idx]=cat;
+  document.getElementById('wsi-'+idx).classList.add('placed');
+  const box=document.getElementById(cat==='PS'?'wsDropPS':'wsDropPC');
+  box.innerHTML+=`<span class="ws-placed ${cat==='PC'?'ws-placed2':''}" data-idx="${idx}" data-cat="${cat}" onclick="wsRemove(${idx},'${cat}')">${s}</span>`;
+  wsSelectedItem=null;
+}
+function wsRemove(idx,cat){
+  delete wsPlaced[idx];
+  document.getElementById('wsi-'+idx).classList.remove('placed');
+  document.getElementById('wsi-'+idx).style.background='';
+  const box=document.getElementById(cat==='PS'?'wsDropPS':'wsDropPC');
+  box.querySelectorAll(`[data-idx="${idx}"]`).forEach(el=>el.remove());
+}
+function checkWS(){
+  const diff=currentWSDiff;
+  let correct=0; let total=0;
+  const allSents=[...wsData[diff].PS,...wsData[diff].PC];
+  const allEls=document.querySelectorAll('#wsPool .cat-item');
+  allEls.forEach((el,i)=>{
+    const sent=allSents[i];
+    if(wsPlaced[i]===undefined)return;
+    total++;
+    const isPS=wsData[diff].PS.includes(sent);
+    if((isPS&&wsPlaced[i]==='PS')||(!isPS&&wsPlaced[i]==='PC')) correct++;
+  });
+  addPts(correct*2);
+  document.getElementById('wsScore').textContent=correct;
+  document.getElementById('wsFb').innerHTML=`<span class="fb ${correct===total&&total>0?'fb-ok':'fb-no'}">
+    ${correct===total&&total>0?'🏆 All correct! +'+correct*2+' ⭐':'You got '+correct+'/'+total+' correct!'}</span>`;
+  if(correct===total&&total>0) toast('🗂️ Sorting Master!');
+}
+
+/* Wire up click boxes */
+document.getElementById('wsBoxPS').addEventListener('click',()=>wsPlace('PS'));
+document.getElementById('wsBoxPC').addEventListener('click',()=>wsPlace('PC'));
+
+/* ════════════════════════════════════
+   STORY GAPS
+   Teacher: edit stories/answers below
+════════════════════════════════════ */
+const sgData={
+  beg:{
+    bank:['swims','is building','reads','are watching','go','is riding'],
+    story:'Every morning, Tom [0] in the sea. Right now, he [1] a sandcastle. His sister [2] a book in the shade. Their parents [3] TV. Tom and Lisa [4] camping every summer. Look! Lisa [5] her bike!',
+    answers:['swims','is building','reads','are watching','go','is riding']
+  },
+  int:{
+    bank:['is learning','goes','are taking','travel','is writing','doesn\'t use','is getting','cook'],
+    story:'Sarah [0] camping every summer. This week, she [1] to kayak. Her friends [2] photos of animals. They [3] by plane once a year. Sarah [4] a travel diary. She [5] her phone at camp. The diary [6] popular! At camp, the children [7] their own meals.',
+    answers:["goes","is learning","are taking","travel","is writing","doesn't use","is getting","cook"]
+  },
+  adv:{
+    bank:['visits','is staying','are following','writes','is exploring','doesn\'t speak','uses','is growing','tries','is becoming'],
+    bank2:['visits','is staying','are following','writes','is exploring','doesn\'t speak','uses','is growing','tries','is becoming'],
+    story:'Mr Rivera [0] a new country every month and [1] about it for his magazine. Right now, he [2] in Japan. He [3] temples in Kyoto and [4] new dishes every day. He [5] Japanese, but he [6] a translation app. His blog [7] more popular every week. Thousands of readers [8] his adventures. His audience [9] rapidly.',
+    answers:['visits','writes','is staying','is exploring','tries','doesn\'t speak','uses','is growing','are following','is becoming']
+  }
+};
+let currentSGDiff='beg';
+let sgSelected=null;
+
+function initSG(diff){
+  currentSGDiff=diff;
+  sgSelected=null;
+  document.getElementById('sgFb').innerHTML='';
+  document.getElementById('sgScore').textContent='0';
+  const d=sgData[diff];
+  const bankWords=(d.bank2||d.bank).slice().sort(()=>Math.random()-.5);
+  document.getElementById('sgBank').innerHTML=bankWords.map(w=>`<button class="wb-word" id="sgw-${w.replace(/['\s]/g,'_')}" onclick="sgPickWord('${w.replace(/'/g,"\\'")}')">${w}</button>`).join('');
+  const parts=d.story.split(/\[(\d+)\]/);
+  let html='';
+  parts.forEach(p=>{
+    if(/^\d+$/.test(p)){
+      html+=`<span class="gap" id="sgg-${p}" data-idx="${p}" onclick="sgFillGap(${p})">_____</span>`;
+    } else {
+      html+=p;
+    }
+  });
+  document.getElementById('sgStory').innerHTML=html;
+}
+function sgPickWord(w){
+  sgSelected=w;
+  document.querySelectorAll('.wb-word').forEach(b=>b.style.outline='');
+  const id='sgw-'+w.replace(/['\s]/g,'_');
+  const el=document.getElementById(id);
+  if(el) el.style.outline='3px solid var(--orange)';
+}
+function sgFillGap(idx){
+  if(!sgSelected)return;
+  const gap=document.getElementById('sgg-'+idx);
+  // remove previous word from gap if any
+  const prev=gap.dataset.filled;
+  if(prev){
+    const prevEl=document.getElementById('sgw-'+prev.replace(/['\s]/g,'_'));
+    if(prevEl)prevEl.classList.remove('used');
+  }
+  gap.textContent=sgSelected;
+  gap.classList.add('filled');
+  gap.dataset.filled=sgSelected;
+  const selEl=document.getElementById('sgw-'+sgSelected.replace(/['\s]/g,'_'));
+  if(selEl)selEl.classList.add('used');
+  sgSelected=null;
+  document.querySelectorAll('.wb-word').forEach(b=>b.style.outline='');
+}
+function checkSG(){
+  const d=sgData[currentSGDiff];
+  let correct=0;
+  d.answers.forEach((ans,i)=>{
+    const gap=document.getElementById('sgg-'+i);
+    if(!gap)return;
+    if((gap.dataset.filled||'').toLowerCase()===ans.toLowerCase()){
+      gap.classList.add('correct'); correct++;
+    } else {
+      gap.classList.add('incorrect');
+      gap.title='Correct: '+ans;
+    }
+  });
+  addPts(correct*2);
+  document.getElementById('sgScore').textContent=correct;
+  document.getElementById('sgFb').innerHTML=`<span class="fb ${correct===d.answers.length?'fb-ok':'fb-no'}">${correct===d.answers.length?'🏆 Perfect story! All correct!':'You got '+correct+'/'+d.answers.length+'. Red gaps = incorrect.'}</span>`;
+  if(correct===d.answers.length) toast('📝 Story Gap Champion!');
+}
+
+/* ════════════════════════════════════
+   READING COMPREHENSION
+   Teacher: edit questions below
+════════════════════════════════════ */
+const rdData={
+  beg:[
+    {q:"Where is Tom on holiday?",opts:["In the mountains","At the beach","In the city"],cor:1},
+    {q:"What is Tom doing TODAY?",opts:["Swimming","Riding a bike","Building a sandcastle"],cor:2},
+    {q:"What does Tom do EVERY morning?",opts:["Reads a book","Swims in the sea","Watches TV"],cor:1},
+  ],
+  int:[
+    {q:"Where do Sarah and her friends go every summer?",opts:["To the beach","To a camp in the mountains","To the city"],cor:1},
+    {q:"What new activity is Sarah learning THIS week?",opts:["Swimming","Kayaking","Rock climbing"],cor:1},
+    {q:"What is Jake doing at the moment?",opts:["Swimming in the lake","Taking photos","Building a treehouse"],cor:1},
+    {q:"Which sentence uses Present Simple?",opts:["She is kayaking","They are watching stars","The teacher teaches them about nature"],cor:2},
+    {q:"Why does the camp feel 'amazing' according to the text?",opts:["They use lots of technology","They don't use phones","They eat special food"],cor:1},
+  ],
+  adv:[
+    {q:"What is Mr. Rivera's job?",opts:["A chef","A travel writer","A language teacher"],cor:1},
+    {q:"Where is Mr. Rivera staying RIGHT NOW?",opts:["Paris","Japan","Australia"],cor:1},
+    {q:"Which verb in the text is stative (describes a state)?",opts:["is exploring","is becoming","doesn't speak"],cor:2},
+    {q:"'His blog is getting more popular' — which tense is this and why?",opts:["Present Simple — routine","Present Continuous — ongoing change","Present Continuous — future plan"],cor:1},
+    {q:"What does 'Thousands of people are following his adventures' mean?",opts:["They followed him in the past","They are following him right now/recently","They will follow him in the future"],cor:1},
+    {q:"Which statement about Mr. Rivera is FALSE?",opts:["He speaks Japanese","He uses a translation app","He writes for a magazine"],cor:0},
+    {q:"'Travelling teaches you more than any book' — which tense and use?",opts:["Present Continuous — temporary","Present Simple — general truth","Present Simple — routine"],cor:1},
+  ]
+};
+
+function buildReading(diff){
+  const qs=rdData[diff];
+  const cont=document.getElementById('rdQs'+diff.charAt(0).toUpperCase()+diff.slice(1));
+  if(!cont)return;
+  cont.innerHTML='<h3 style="margin-bottom:12px;font-size:1rem">📝 Questions:</h3>';
+  qs.forEach((q,qi)=>{
+    const opts=q.opts.map((o,oi)=>`<label><input type="radio" name="rd${diff}${qi}" value="${oi}"> ${o}</label>`).join('');
+    cont.innerHTML+=`<div class="cq"><p>${qi+1}. ${q.q}</p><div class="cq-opts">${opts}</div></div>`;
+  });
+}
+function checkReading(diff){
+  const qs=rdData[diff];
+  let score=0; let all=true;
+  const fb=document.getElementById('rdFb'+diff.charAt(0).toUpperCase()+diff.slice(1));
+  qs.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="rd${diff}${qi}"]:checked`);
+    if(!sel){all=false;return;}
+    if(parseInt(sel.value)===q.cor) score++;
+  });
+  if(!all){fb.innerHTML='<span class="fb fb-no">⚠️ Please answer all questions!</span>';return;}
+  addPts(score*3);
+  fb.innerHTML=`<span class="fb ${score===qs.length?'fb-ok':'fb-no'}">${score===qs.length?'🏆 Perfect! All correct! +'+score*3+' ⭐':'You got '+score+'/'+qs.length+' correct! +'+score*3+' ⭐'}</span>`;
+  if(score===qs.length) toast('📖 Reading Champion!');
+}
+
+/* ════════════════════════════════════
+   INIT
+════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  buildVocabGrid(vocabBeg,'vgridBeg');
+  buildVocabGrid(vocabInt,'vgridInt');
+  buildVocabGrid(vocabAdv,'vgridAdv');
+  initMatch('beg');
+  initQuiz('beg');
+  initFib('beg');
+  initTF('beg');
+  initSc('beg',0);
+  initWS('beg');
+  initSG('beg');
+  buildReading('beg');
+  buildReading('int');
+  buildReading('adv');
+  visited['home']=true;
+  updateProg();
+});
+</script>
+</body>
+</html>
